@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta por Documento</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Consulta de Información por Documento</h2>
+  <label for="documento">Número de Documento:</label>
+  <input type="text" id="documento" placeholder="Ingresa el número de documento" />
+  <button onclick="consultar()">Consultar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    async function consultar() {
+      const doc = document.getElementById("documento").value.trim();
+      if (!doc) {
+        alert("Por favor ingresa un número de documento.");
+        return;
+      }
+
+      const url = `https://script.google.com/macros/s/TU_ID_DEL_SCRIPT/exec?documento=${doc}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const divResultado = document.getElementById("resultado");
+        if (data.error) {
+          divResultado.innerHTML = `<p style="color:red;">${data.error}</p>`;
+        } else {
+          divResultado.innerHTML = `
+            <h3>Resultado:</h3>
+            <p><strong>Documento:</strong> ${data.documento}</p>
+            <p><strong>Nombre Completo:</strong> ${data.nombrecompleto}</p>
+            <p><strong>TD:</strong> ${data.td}</p>
+            <p><strong>SEDE:</strong> ${data.sede}</p>
+            <p><strong>Fecha:</strong> ${data.fecha}</p>
+            <p><strong>Nombre Genérico:</strong> ${data.nombre_generico}</p>
+            <p><strong>Cantidad Orden:</strong> ${data.cantidadorden}</p>
+            <p><strong>Cantidad Entregada:</strong> ${data.cantidadentregada}</p>
+            <p><strong>Nombre 1:</strong> ${data.nombre1}</p>
+            <p><strong>Nombre 2:</strong> ${data.nombre2}</p>
+            <p><strong>Apellido 1:</strong> ${data.apellido1}</p>
+            <p><strong>Apellido 2:</strong> ${data.apellido2}</p>
+            <p><strong>Dirección:</strong> ${data.direccion}</p>
+            <p><strong>Teléfono:</strong> ${data.telefono}</p>
+          `;
+        }
+      } catch (error) {
+        document.getElementById("resultado").innerHTML = `<p style="color:red;">Error al consultar: ${error.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
